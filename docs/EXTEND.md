@@ -326,7 +326,7 @@ npm run build        # 产物 dist/
 2. 在 `CHANGELOG.md` 顶部新增版本条目，并在 `docs/versions/` 新建 `vX.Y.Z.md`（包含定位、新增、优化、修复、升级说明）；
 3. 同步更新 `About.vue` 中的版本历程（可选）；
 4. 执行 `bash scripts/build.sh`，确认 `target/leen-erp.jar` 可启动且关键页面正常；
-5. 提交代码并打标签：`git tag -a vX.Y.Z -m "Leen ERP vX.Y.Z" && git push origin master --tags`；
+5. 提交代码并打标签：`git tag -a vX.Y.Z -m "Leen ERP vX.Y.Z" && git push origin release-1.0.0 --tags`；
 6. 在 GitHub Releases 上传 JAR，粘贴版本说明。
 
 ### 5.3 版本号约定
