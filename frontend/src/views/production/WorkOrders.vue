@@ -5,7 +5,9 @@ import { productionApi, warehouseApi, type ProductionOverview } from '@/api/erp'
 import type { Bom, Warehouse, WorkOrder } from '@/types'
 import { dateText, dateTimeText, percent, qty, todayIso, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatCard from '@/components/StatCard.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
@@ -38,6 +40,8 @@ const filtered = computed(() => {
     return [r.orderNo, r.sku, r.productName, r.bomCode, r.remark || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [statusFilter, keyword] })
 
 const activeBoms = computed(() => boms.value.filter((b) => b.active))
 
@@ -250,7 +254,7 @@ onMounted(async () => {
         </el-input>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无生产工单">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无生产工单">
         <el-table-column label="工单号 / 计划起止" min-width="190">
           <template #default="{ row }">
             <div class="strong money" style="font-size: 13px; color: var(--ink)">{{ row.orderNo }}</div>
@@ -304,6 +308,7 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="单" />
     </div>
 
     <!-- 详情抽屉 -->

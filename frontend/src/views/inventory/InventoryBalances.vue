@@ -5,7 +5,9 @@ import { inventoryApi, productApi, warehouseApi, type InventorySummary } from '@
 import type { Product, StockBalance, Warehouse } from '@/types'
 import { compactMoney, dateTimeText, money, percent, qty, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatCard from '@/components/StatCard.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
@@ -31,6 +33,9 @@ const filtered = computed(() => {
   })
 })
 
+const { page, pageSize, total: totalRows, paged } = usePager(filtered, { resetOn: [keyword, warehouseId, onlyWarning] })
+
+// 筛选金额按全部筛选结果统计，不受当前页影响
 const filteredValue = computed(() => filtered.value.reduce((s, r) => s + toNumber(r.stockValue), 0))
 
 /* ---------- 盘点调整 ---------- */
@@ -197,7 +202,7 @@ onMounted(async () => {
         <span class="faint" style="font-size: 12px">共 {{ filtered.length }} 条</span>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无库存记录">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无库存记录">
         <el-table-column label="商品" min-width="250">
           <template #default="{ row }">
             <div class="table-product">
@@ -248,6 +253,7 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="totalRows" />
     </div>
 
     <!-- 盘点调整 -->

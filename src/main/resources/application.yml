@@ -49,7 +49,7 @@ management:
 info:
   app:
     name: Leen ERP
-    version: 1.0.0
+    version: 1.0.1
     description: AI 原生的模块化大型 ERP 脚手架
 
 springdoc:
@@ -63,7 +63,7 @@ springdoc:
 leen:
   app:
     name: Leen ERP
-    version: 1.0.0
+    version: 1.0.1
     company: Leen ERP 团队
     contact-email: leen_wh@163.com
     cors-allowed-origins:

@@ -2,7 +2,9 @@
 import { computed, onMounted, ref } from 'vue'
 import { systemApi } from '@/api/erp'
 import { dateTimeText } from '@/utils/format'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 
 interface AuditRow {
   id: number
@@ -43,6 +45,8 @@ const filtered = computed(() => {
     return [r.action, r.summary, r.detail || '', r.createdBy || '', r.targetType || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { pageSize: 20, resetOn: [moduleFilter, keyword] })
 
 const stats = computed(() => {
   const list = filtered.value
@@ -130,7 +134,7 @@ onMounted(load)
         </span>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无审计日志">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无审计日志">
         <el-table-column label="操作时间" width="160">
           <template #default="{ row }"><span class="money" style="font-size: 12.5px; color: var(--ink-2)">{{ dateTimeText(row.createdAt) }}</span></template>
         </el-table-column>
@@ -162,6 +166,7 @@ onMounted(load)
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" />
     </div>
   </div>
 </template>

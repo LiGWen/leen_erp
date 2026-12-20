@@ -15,10 +15,20 @@ const features = [
 
 const versions = [
   {
+    version: 'v1.0.1',
+    date: '2026-12-20',
+    tag: '体验修订',
+    current: true,
+    notes: [
+      '全部 15 个列表页接入统一分页：页码跳转、每页条数切换、筛选后自动回到第 1 页',
+      '统计卡与合计金额始终按完整筛选结果计算，不受翻页影响；移动端分页条自适应不溢出'
+    ]
+  },
+  {
     version: 'v1.0.0',
     date: '2026-12-20',
     tag: '正式版',
-    current: true,
+    current: false,
     notes: [
       '全业务模块：销售、采购、库存、生产、财务、基础资料、系统管理、经营驾驶舱',
       'AI 智能中枢：AI 助手（SSE 流式对话）、经营洞察、销售预测、智能补货、AI 文书',
@@ -116,7 +126,7 @@ const modules = [
               <div class="card-title"><el-icon color="#4f46e5"><Histogram /></el-icon> 版本历程</div>
               <div class="card-sub">每一个版本都有清晰的定位与变更说明，详细文档见仓库 docs/versions 目录</div>
             </div>
-            <span class="chip soft-success">当前 v1.0.0</span>
+            <span class="chip soft-success">当前 v1.0.1</span>
           </div>
           <div class="version-list">
             <div v-for="v in versions" :key="v.version" class="version-item" :class="{ current: v.current }">
@@ -213,7 +223,7 @@ const modules = [
         </div>
 
         <div class="faint" style="font-size: 11.5px; line-height: 1.7; margin-top: 14px; padding: 0 4px">
-          © 2026 Leen ERP · v1.0.0 · 本系统为通用企业资源计划脚手架，演示数据均为虚构，仅用于产品展示与功能体验。
+          © 2026 Leen ERP · v1.0.1 · 本系统为通用企业资源计划脚手架，演示数据均为虚构，仅用于产品展示与功能体验。
         </div>
       </div>
     </div>

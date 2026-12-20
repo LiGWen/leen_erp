@@ -87,7 +87,7 @@ async function submit() {
       </div>
 
       <div class="login-foot">
-        <span>© 2026 Leen ERP · v1.0.0</span>
+        <span>© 2026 Leen ERP · v1.0.1</span>
         <span>商务合作：leen_wh@163.com</span>
       </div>
     </section>

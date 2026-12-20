@@ -3,7 +3,9 @@ import { computed, onMounted, ref } from 'vue'
 import { inventoryApi, warehouseApi } from '@/api/erp'
 import type { StockMovement, Warehouse } from '@/types'
 import { dateTimeText, money, number, qty, toNumber } from '@/utils/format'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
 const loading = ref(false)
@@ -36,6 +38,8 @@ const filtered = computed(() => {
     return [r.movementNo, r.sku, r.productName, r.sourceNo || '', r.remark || '', r.operator || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { pageSize: 20, resetOn: [typeFilter, warehouseId, keyword] })
 
 const summary = computed(() => {
   const list = filtered.value
@@ -121,7 +125,7 @@ onMounted(async () => {
         </el-input>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无库存流水">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无库存流水">
         <el-table-column label="流水号 / 发生时间" min-width="190">
           <template #default="{ row }">
             <div class="strong money" style="font-size: 12.5px; color: var(--ink)">{{ row.movementNo }}</div>
@@ -172,6 +176,7 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" />
     </div>
   </div>
 </template>

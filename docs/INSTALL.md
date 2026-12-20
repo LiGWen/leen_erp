@@ -27,7 +27,7 @@ node -v && npm -v
 
 1. 获取 JAR：
    - 克隆仓库后本地构建（见第 3 节），产物在 `target/leen-erp.jar`；
-   - 或从 GitHub Releases 下载 `leen-erp-1.0.0.jar`。
+   - 或从 GitHub Releases 下载 `leen-erp-1.0.1.jar`。
 2. 启动：
 
 ```bash

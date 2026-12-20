@@ -3,15 +3,15 @@ import { computed, onMounted, ref } from 'vue'
 import { financeApi } from '@/api/erp'
 import type { AccountBalance, JournalEntry } from '@/types'
 import { compactMoney, dateText, money, yuan, toNumber } from '@/utils/format'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 
 const loading = ref(false)
 const accounts = ref<AccountBalance[]>([])
 const entries = ref<JournalEntry[]>([])
 const keyword = ref('')
 const sourceFilter = ref('ALL')
-const page = ref(1)
-const pageSize = 8
 
 const SOURCE_LABELS: Record<string, string> = {
   SALES_ORDER: '销售发货',
@@ -54,10 +54,9 @@ const filteredEntries = computed(() => {
   })
 })
 
-const totalPages = computed(() => Math.max(1, Math.ceil(filteredEntries.value.length / pageSize)))
-const pagedEntries = computed(() => {
-  const start = (page.value - 1) * pageSize
-  return filteredEntries.value.slice(start, start + pageSize)
+const { page, pageSize, total, paged: pagedEntries } = usePager(filteredEntries, {
+  pageSize: 8,
+  resetOn: [sourceFilter, keyword]
 })
 
 const assetTotal = computed(() =>
@@ -72,10 +71,6 @@ function entryDebit(e: JournalEntry) {
 }
 function entryCredit(e: JournalEntry) {
   return (e.lines || []).reduce((s, l) => s + toNumber(l.credit), 0)
-}
-
-function resetPage() {
-  page.value = 1
 }
 
 async function load() {
@@ -162,13 +157,13 @@ onMounted(load)
               type="button"
               class="filter-pill"
               :class="{ active: sourceFilter === s.key }"
-              @click="sourceFilter = s.key; resetPage()"
+              @click="sourceFilter = s.key"
             >
               {{ s.label }}
             </button>
           </div>
           <div class="spacer"></div>
-          <el-input v-model="keyword" class="search" placeholder="搜索凭证号 / 摘要 / 科目 / 来源单号" clearable @input="resetPage">
+          <el-input v-model="keyword" class="search" placeholder="搜索凭证号 / 摘要 / 科目 / 来源单号" clearable>
             <template #prefix><el-icon><Search /></el-icon></template>
           </el-input>
         </div>
@@ -212,10 +207,14 @@ onMounted(load)
           <div v-if="!pagedEntries.length && !loading" class="app-card empty-note">暂无符合条件的凭证</div>
         </div>
 
-        <div class="flex-between mt-16">
-          <span class="faint" style="font-size: 12.5px">共 {{ filteredEntries.length }} 张凭证</span>
-          <el-pagination v-model:current-page="page" :page-size="pageSize" :total="filteredEntries.length" layout="prev, pager, next" background />
-        </div>
+        <PagerBar
+          v-model:page="page"
+          v-model:page-size="pageSize"
+          :total="total"
+          :page-sizes="[5, 8, 10, 20]"
+          unit="张"
+          style="padding-left: 0; padding-right: 0"
+        />
 
         <div class="app-card section-gap">
           <div class="card-head">

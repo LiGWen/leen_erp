@@ -10,7 +10,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: leen-erp:1.0.0
+    image: leen-erp:1.0.1
     container_name: leen-erp
     restart: unless-stopped
     ports:

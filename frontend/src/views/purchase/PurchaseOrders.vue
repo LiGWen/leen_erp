@@ -6,7 +6,9 @@ import { purchaseApi, partnerApi, productApi, warehouseApi } from '@/api/erp'
 import type { Partner, Product, PurchaseOrder, Warehouse } from '@/types'
 import { dateText, dateTimeText, money, percent, qty, todayIso, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
 const route = useRoute()
@@ -40,6 +42,8 @@ const filtered = computed(() => {
     return [o.orderNo, o.supplierName, o.buyer || '', o.remark || ''].some((v) => v.toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [statusFilter, keyword] })
 
 const stats = computed(() => {
   const valid = orders.value.filter((o) => o.status !== 'CANCELLED')
@@ -347,7 +351,7 @@ onMounted(async () => {
         </el-input>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无符合条件的采购订单">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无符合条件的采购订单">
         <el-table-column label="采购单号 / 下单日期" min-width="190">
           <template #default="{ row }">
             <div class="strong" style="font-size: 13px; color: var(--ink)">{{ row.orderNo }}</div>
@@ -394,6 +398,7 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="单" />
     </div>
 
     <!-- 详情抽屉 -->

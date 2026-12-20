@@ -5,7 +5,9 @@ import { financeApi } from '@/api/erp'
 import type { FinanceOverview, Payable } from '@/types'
 import { compactMoney, dateText, todayIso, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatCard from '@/components/StatCard.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
@@ -41,6 +43,8 @@ const filtered = computed(() => {
     return [r.apNo, r.supplierName, r.sourceNo || '', r.remark || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [statusFilter, keyword] })
 
 const filteredRemaining = computed(() => filtered.value.reduce((s, r) => s + toNumber(r.remainingAmount), 0))
 
@@ -159,7 +163,7 @@ onMounted(load)
             </el-input>
           </div>
 
-          <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无应付账款">
+          <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无应付账款">
             <el-table-column label="应付单号 / 来源" min-width="190">
               <template #default="{ row }">
                 <div class="strong money" style="font-size: 13px; color: var(--ink)">{{ row.apNo }}</div>
@@ -199,7 +203,8 @@ onMounted(load)
               </template>
             </el-table-column>
           </el-table>
-          <div class="flex-between" style="padding: 12px 20px 16px; font-size: 12.5px; color: var(--muted)">
+          <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="张" />
+          <div class="flex-between" style="padding: 4px 20px 16px; font-size: 12.5px; color: var(--muted)">
             <span>当前筛选 {{ filtered.length }} 张单据</span>
             <span>未付余额合计 <b class="money strong" style="color: var(--ink); font-size: 14px">{{ yuan(filteredRemaining) }}</b></span>
           </div>

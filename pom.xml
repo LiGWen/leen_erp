@@ -13,7 +13,7 @@
 
     <groupId>com.leen</groupId>
     <artifactId>leen-erp</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>leen-erp</name>
     <description>Leen ERP - AI-native modular ERP scaffold</description>
 

@@ -3,7 +3,9 @@ import { computed, onMounted, ref } from 'vue'
 import { financeApi } from '@/api/erp'
 import type { PaymentRecord } from '@/types'
 import { dateText, methodLabel, number, yuan, toNumber } from '@/utils/format'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatCard from '@/components/StatCard.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
@@ -34,6 +36,8 @@ const filtered = computed(() => {
     return [r.paymentNo, r.partyName, r.sourceNo || '', r.referenceNo || '', r.operator || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [direction, keyword] })
 
 const summary = computed(() => {
   const list = filtered.value
@@ -102,7 +106,7 @@ onMounted(load)
         </el-input>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无收付款记录">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无收付款记录">
         <el-table-column label="单号 / 日期" min-width="185">
           <template #default="{ row }">
             <div class="strong money" style="font-size: 13px; color: var(--ink)">{{ row.paymentNo }}</div>
@@ -144,6 +148,7 @@ onMounted(load)
           <template #default="{ row }"><span class="muted">{{ row.operator || '—' }}</span></template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="笔" />
     </div>
   </div>
 </template>

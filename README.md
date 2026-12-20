@@ -11,7 +11,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6.svg)](#)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-4f46e5.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.0.1-4f46e5.svg)](CHANGELOG.md)
 
 [产品介绍](docs/PRODUCT.md) · [安装部署](docs/INSTALL.md) · [使用说明](docs/USAGE.md) · [扩展开发](docs/EXTEND.md) · [项目说明](docs/PROJECT.md) · [版本历程](CHANGELOG.md) · [宣传视频](docs/video/leen-erp-promo.mp4)
 

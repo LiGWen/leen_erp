@@ -2434,3 +2434,49 @@ textarea {
   .ai-prompt-grid { grid-template-columns: 1fr; }
   .contact-card { flex-wrap: wrap; }
 }
+
+/* ---------- 列表分页 ---------- */
+.table-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+}
+.app-card.flush > .table-pager {
+  border-top: 1px dashed var(--line);
+}
+.table-pager .pager-info {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.table-pager .el-pagination {
+  margin-left: auto;
+}
+.table-pager .el-pagination.is-background .btn-prev,
+.table-pager .el-pagination.is-background .btn-next,
+.table-pager .el-pagination.is-background .el-pager li {
+  border-radius: 8px;
+  font-weight: 600;
+}
+.table-pager .el-pagination__sizes .el-select {
+  width: 104px;
+}
+@media (max-width: 760px) {
+  .table-pager {
+    justify-content: center;
+    padding: 10px 12px;
+  }
+  .app-card.flush > .table-pager {
+    padding: 10px 12px;
+  }
+  .table-pager .pager-info {
+    width: 100%;
+    text-align: center;
+  }
+  .table-pager .el-pagination {
+    margin-left: 0;
+  }
+}

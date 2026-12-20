@@ -5,7 +5,9 @@ import { partnerApi } from '@/api/erp'
 import type { Partner } from '@/types'
 import { compactMoney, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
 const props = defineProps<{ type: string }>()
@@ -34,6 +36,8 @@ const filtered = computed(() => {
     return [p.code, p.name, p.contactName || '', p.phone || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [statusFilter, keyword, () => props.type] })
 
 const stats = computed(() => {
   const list = rows.value
@@ -201,7 +205,7 @@ onMounted(load)
         </el-input>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" :empty-text="isCustomer ? '暂无客户档案' : '暂无供应商档案'">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" :empty-text="isCustomer ? '暂无客户档案' : '暂无供应商档案'">
         <el-table-column :label="isCustomer ? '客户' : '供应商'" min-width="240">
           <template #default="{ row }">
             <div class="flex gap-12">
@@ -248,6 +252,7 @@ onMounted(load)
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="家" />
     </div>
 
     <el-dialog v-model="dialogVisible" :title="editingId ? `编辑${isCustomer ? '客户' : '供应商'}` : `新建${isCustomer ? '客户' : '供应商'}`" width="760px" top="6vh" :close-on-click-modal="false">

@@ -3,7 +3,9 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { systemApi } from '@/api/erp'
 import { dateTimeText } from '@/utils/format'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 
 interface RoleOption {
   code: string
@@ -38,6 +40,8 @@ const filtered = computed(() => {
     return [u.username, u.displayName, u.roleName, u.department || '', u.email || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [keyword] })
 
 const stats = computed(() => ({
   total: users.value.length,
@@ -218,7 +222,7 @@ onMounted(load)
           <template #prefix><el-icon><Search /></el-icon></template>
         </el-input>
       </div>
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无用户">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无用户">
         <el-table-column label="用户" min-width="220">
           <template #default="{ row }">
             <div class="flex gap-12">
@@ -261,6 +265,7 @@ onMounted(load)
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="人" />
     </div>
 
     <div class="app-card">

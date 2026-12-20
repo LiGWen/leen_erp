@@ -5,7 +5,9 @@ import { productApi } from '@/api/erp'
 import type { Product } from '@/types'
 import { percent, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatCard from '@/components/StatCard.vue'
 import StatusTag from '@/components/StatusTag.vue'
 
@@ -33,6 +35,8 @@ const filtered = computed(() => {
     return [p.sku, p.name, p.spec || '', p.category || ''].some((v) => String(v).toLowerCase().includes(kw))
   })
 })
+
+const { page, pageSize, total, paged } = usePager(filtered, { resetOn: [typeFilter, category, keyword] })
 
 const stats = computed(() => {
   const list = rows.value
@@ -198,7 +202,7 @@ onMounted(load)
         </el-input>
       </div>
 
-      <el-table :data="filtered" v-loading="loading" size="large" style="width: 100%" empty-text="暂无商品">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无商品">
         <el-table-column label="商品" min-width="250">
           <template #default="{ row }">
             <div class="table-product">
@@ -246,6 +250,7 @@ onMounted(load)
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="个" />
     </div>
 
     <el-dialog v-model="dialogVisible" :title="editingId ? '编辑商品' : '新建商品'" width="780px" top="6vh" :close-on-click-modal="false">

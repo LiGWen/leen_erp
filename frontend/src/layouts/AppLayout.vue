@@ -101,7 +101,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
       </nav>
       <div class="sidebar-foot">
         <div class="sidebar-foot-card">
-          <div class="v">Leen ERP v1.0.0</div>
+          <div class="v">Leen ERP v1.0.1</div>
           <div class="s">合作 · leen_wh@163.com</div>
         </div>
       </div>

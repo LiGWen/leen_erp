@@ -5,7 +5,9 @@ import { productionApi, productApi } from '@/api/erp'
 import type { Bom, Product } from '@/types'
 import { percent, qty, yuan, toNumber } from '@/utils/format'
 import { useAuthStore } from '@/stores/auth'
+import { usePager } from '@/composables/usePager'
 import PageHeader from '@/components/PageHeader.vue'
+import PagerBar from '@/components/PagerBar.vue'
 import StatCard from '@/components/StatCard.vue'
 
 const auth = useAuthStore()
@@ -17,6 +19,8 @@ const rows = ref<Bom[]>([])
 const products = ref<Product[]>([])
 
 const goods = computed(() => products.value.filter((p) => p.productType === 'GOODS' && p.status === 'ACTIVE'))
+
+const { page, pageSize, total, paged } = usePager(rows)
 
 const stats = computed(() => {
   const list = rows.value
@@ -189,7 +193,7 @@ onMounted(async () => {
     </div>
 
     <div class="app-card flush">
-      <el-table :data="rows" v-loading="loading" size="large" style="width: 100%" empty-text="暂无 BOM，点击右上角新建">
+      <el-table :data="paged" v-loading="loading" size="large" style="width: 100%" empty-text="暂无 BOM，点击右上角新建">
         <el-table-column label="BOM 编码 / 成品" min-width="250">
           <template #default="{ row }">
             <div class="table-product">
@@ -242,6 +246,7 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
+      <PagerBar v-model:page="page" v-model:page-size="pageSize" :total="total" unit="个" />
     </div>
 
     <!-- 详情抽屉 -->
