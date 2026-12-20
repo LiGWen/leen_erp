@@ -1,0 +1,1 @@
+import{g as e}from"./format-BwMLXoH1.js";import{d as o,o as n,c as l,n as p,t as r,y as c}from"./index-BYkHrJ_U.js";const f=o({__name:"StatusTag",props:{status:{},label:{}},setup(t){const s=t,a=c(()=>e(s.status,s.label));return(m,u)=>(n(),l("span",{class:p(["pill",a.value.tone])},r(a.value.label),3))}});export{f as _};

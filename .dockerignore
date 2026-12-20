@@ -1,0 +1,31 @@
+# 版本控制与 IDE
+.git
+.gitignore
+.idea
+.vscode
+
+# 临时与本地数据
+.verify
+data
+logs
+*.log
+*.mv.db
+*.trace.db
+*.lock.db
+
+# 构建产物（镜像内重新构建）
+target
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# 本地密钥
+.env
+.env.local
+
+# 文档与宣传物料（不进入镜像，减小构建上下文）
+docs
+**/*.md
+
+# 仓库内已提交的前端静态资源由镜像内的全新构建产物替换
+src/main/resources/static

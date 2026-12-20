@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: 后端 · 测试与打包
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: 运行测试（-Ptest，当前无测试用例时自动跳过）
+        run: mvn -B -Ptest test
+
+      - name: 打包单 JAR
+        run: mvn -B -Dmaven.test.skip=true package
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: leen-erp-jar
+          path: target/leen-erp.jar
+          if-no-files-found: error
+          retention-days: 14
+
+  frontend:
+    name: 前端 · 类型检查与构建
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 安装依赖
+        run: npm ci --no-audit --no-fund
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: 构建前端
+        run: npm run build
+
+      - name: 上传前端产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: leen-erp-web
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 14
+
+  docker:
+    name: 镜像 · 构建验证
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    if: github.event_name != 'pull_request'
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 启用 Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 构建镜像（不推送）
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: leen-erp:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: 冒烟测试（启动容器并检查健康端点）
+        run: |
+          docker run -d --name leen-erp-ci -p 8080:8080 leen-erp:ci
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8080/actuator/health; then
+              echo ""
+              echo "健康检查通过"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "健康检查超时，输出容器日志："
+          docker logs leen-erp-ci
+          exit 1

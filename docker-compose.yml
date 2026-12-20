@@ -1,0 +1,78 @@
+# ============================================================
+# Leen ERP · Docker Compose
+# 默认：单容器 + 内置 H2 文件库（数据持久化在命名卷 leen-erp-data）
+#   启动：docker compose up -d --build
+#   访问：http://localhost:8080   （演示账号 admin / Leen@2026，租户 leen）
+#   停止：docker compose down    （加 -v 会同时删除数据卷）
+# ============================================================
+services:
+  leen-erp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: leen-erp:1.0.0
+    container_name: leen-erp
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      # 生产环境请务必替换为 32 位以上随机串，并将演示数据开关设为 false
+      LEEN_JWT_SECRET: ${LEEN_JWT_SECRET:-leen-erp-demo-secret-change-me-in-production-2026}
+      LEEN_DEMO_ENABLED: ${LEEN_DEMO_ENABLED:-true}
+      # AI 可选：留空即使用本地确定性引擎
+      LEEN_AI_API_KEY: ${LEEN_AI_API_KEY:-}
+      LEEN_AI_BASE_URL: ${LEEN_AI_BASE_URL:-https://api.deepseek.com}
+      LEEN_AI_MODEL: ${LEEN_AI_MODEL:-deepseek-chat}
+      LEEN_AI_LEAD_TIME_DAYS: ${LEEN_AI_LEAD_TIME_DAYS:-7}
+      LEEN_AI_COVER_DAYS: ${LEEN_AI_COVER_DAYS:-14}
+      # 默认 H2 文件库（数据目录 /app/data 已挂载为卷）
+      DB_URL: ${DB_URL:-jdbc:h2:file:./data/leen_erp;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
+      DB_USERNAME: ${DB_USERNAME:-sa}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      DB_DRIVER: ${DB_DRIVER:-org.h2.Driver}
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      JAVA_OPTS: ${JAVA_OPTS:--XX:MaxRAMPercentage=75.0 -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai}
+    volumes:
+      - leen-erp-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
+
+  # ------------------------------------------------------------
+  # 可选：MySQL 8（切换步骤见 docs/INSTALL.md「切换到 MySQL」）
+  #   1) 取消下面 mysql 服务的注释并启动：docker compose up -d mysql
+  #   2) 在上面的 environment 中把数据库变量改为：
+  #        DB_URL: jdbc:mysql://mysql:3306/leen_erp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+  #        DB_USERNAME: leen
+  #        DB_PASSWORD: leen_pass_change_me
+  #        DB_DRIVER: com.mysql.cj.jdbc.Driver
+  #   3) 重新启动应用：docker compose up -d leen-erp
+  # ------------------------------------------------------------
+  # mysql:
+  #   image: mysql:8.4
+  #   container_name: leen-erp-mysql
+  #   restart: unless-stopped
+  #   environment:
+  #     MYSQL_DATABASE: leen_erp
+  #     MYSQL_USER: leen
+  #     MYSQL_PASSWORD: leen_pass_change_me
+  #     MYSQL_ROOT_PASSWORD: root_pass_change_me
+  #     TZ: Asia/Shanghai
+  #   command:
+  #     - --character-set-server=utf8mb4
+  #     - --collation-server=utf8mb4_unicode_ci
+  #   volumes:
+  #     - leen-erp-mysql:/var/lib/mysql
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 10
+
+volumes:
+  leen-erp-data:
+  # leen-erp-mysql:
