@@ -172,6 +172,7 @@ leen_erp/
 | [docs/PROJECT.md](docs/PROJECT.md) | 项目说明：调研结论、架构设计、数据模型、业务闭环、会计映射、路线图 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本总览与每个版本的详细变更（另见 `docs/versions/`） |
 | [docs/video/](docs/video/) | 产品宣传视频（中文配音）、分镜脚本与旁白台本 |
+| [docs/marketing/douyin.md](docs/marketing/douyin.md) | 抖音宣传文案：15/45/30 秒口播脚本、标题库、话题标签、评论区话术与发布建议 |
 
 ## 联系我们
 
