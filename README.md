@@ -19,11 +19,11 @@
 
 ![Leen ERP 经营驾驶舱](docs/screenshots/dashboard.jpg)
 
-## 宣传视频（72 秒）
+## 宣传视频（98 秒 · 中文配音）
 
 [![Leen ERP 宣传视频](docs/video/poster.jpg)](docs/video/leen-erp-promo.mp4)
 
-> 1080p 静音字幕版：[`docs/video/leen-erp-promo.mp4`](docs/video/leen-erp-promo.mp4)（16 个场景，覆盖品牌、驾驶舱、AI 三件套、五大业务域与移动端）；分镜脚本与重制方法见 [`docs/video/storyboard.md`](docs/video/storyboard.md)。
+> 1080p 中文配音版：[`docs/video/leen-erp-promo.mp4`](docs/video/leen-erp-promo.mp4)（16 个场景、97.6 秒，云希神经网络语音旁白 + 响度标准化，覆盖品牌、驾驶舱、AI 三件套、五大业务域与移动端）；分镜脚本、旁白台本与重制方法见 [`docs/video/storyboard.md`](docs/video/storyboard.md)。
 
 ## 为什么是 Leen ERP
 
@@ -156,7 +156,7 @@ leen_erp/
 ├── src/main/resources/                 # application.yml、前端构建产物 static/
 ├── frontend/                           # Vue 3 + TS 前端工程（30+ 页面）
 ├── docs/                               # 产品、安装、使用、扩展、项目说明、版本说明、视频、截图
-├── scripts/                            # 构建 / 启动 / 视频生成脚本
+├── scripts/                            # 构建 / 启动 / 配音与视频生成脚本
 ├── Dockerfile / docker-compose.yml
 └── CHANGELOG.md
 ```
@@ -171,7 +171,7 @@ leen_erp/
 | [docs/EXTEND.md](docs/EXTEND.md) | 扩展说明：架构约定、新增业务模块、新增 AI 能力、前端规范、发布流程 |
 | [docs/PROJECT.md](docs/PROJECT.md) | 项目说明：调研结论、架构设计、数据模型、业务闭环、会计映射、路线图 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本总览与每个版本的详细变更（另见 `docs/versions/`） |
-| [docs/video/](docs/video/) | 产品宣传视频与分镜脚本 |
+| [docs/video/](docs/video/) | 产品宣传视频（中文配音）、分镜脚本与旁白台本 |
 
 ## 联系我们
 

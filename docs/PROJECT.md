@@ -270,6 +270,6 @@ ERP（企业资源计划）是企业数字化的主干系统，但落地时的�
 | 可执行产物 | `target/leen-erp.jar`（内置前端与演示数据，`java -jar` 即用） |
 | 文档 | `README.md`、`docs/PRODUCT.md`、`docs/INSTALL.md`、`docs/USAGE.md`、`docs/EXTEND.md`、`docs/PROJECT.md` |
 | 版本说明 | `CHANGELOG.md`、`docs/versions/v0.1.0.md`、`v0.5.0.md`、`v0.9.0.md`、`v1.0.0.md` |
-| 宣传物料 | `docs/video/leen-erp-promo.mp4`（宣传视频）、`docs/video/storyboard.md`（分镜脚本） |
+| 宣传物料 | `docs/video/leen-erp-promo.mp4`（98 秒中文配音宣传视频）、`docs/video/storyboard.md`（分镜脚本与旁白台本）、`docs/video/audio/`（16 段旁白）、`docs/video/frames/`（16 帧静帧） |
 | 图片素材 | `docs/screenshots/`（登录、驾驶舱、AI 助手、AI 文书、智能预测、销售订单与详情、采购、库存、工单、BOM、应收、应付、总账、关于、移动端） |
 | 联系方式 | **leen_wh@163.com** |
